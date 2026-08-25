@@ -31,8 +31,14 @@ let route= createBrowserRouter([
     {path:'postdetails/:id', element:<ProtectRoute> <PostDetails/> </ProtectRoute>},
 
     {path:'*', element:<NoteFound/> },
-  ]},
-])
+    
+  ]}
+ 
+],
+ {
+      basename: '/Social-App-Project-Using-React',
+    },
+);
 
   return <>
   <QueryClientProvider client={queryClient}>
