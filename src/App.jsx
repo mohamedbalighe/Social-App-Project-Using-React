@@ -16,10 +16,15 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
 import PostDetails from './Components/PostDetails/PostDetails'
 import { Toaster } from 'react-hot-toast'
+import {  useNetworkState} from 'react-use'
+
 
 const queryClient = new QueryClient()
 
 export default function App() {
+  let {online}= useNetworkState()
+ 
+
 let route= createBrowserRouter([
   {path:'', element: <Layout/>, children :[
     {path:'login', element: <ProtectAuth><Login/> </ProtectAuth>  },
@@ -41,6 +46,11 @@ let route= createBrowserRouter([
 );
 
   return <>
+  {!online && <div className='h-screen bg-gray-300 flex justify-center items-center fixed inset-0 z-50'>
+    <h2>Lost Internet Connection</h2>
+  </div>}
+  
+
   <QueryClientProvider client={queryClient}>
   <AuthContextProvider>
 

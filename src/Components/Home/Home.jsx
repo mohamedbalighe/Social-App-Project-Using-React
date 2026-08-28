@@ -4,6 +4,8 @@ import PostCard from '../../PostCard/PostCard'
 import { ScaleLoader } from 'react-spinners'
 import { useQuery } from '@tanstack/react-query'
 import CreatePostCard from '../CreatePostCard/CreatePostCard'
+import {Helmet} from "react-helmet";
+
 
 export default function Home() {
   function getAllPosts(){
@@ -35,6 +37,9 @@ export default function Home() {
             </div>
   }
   return <>
+   <Helmet>
+                <title>Home</title>
+            </Helmet>
   <CreatePostCard/>
   {data?.data.data.posts?.map((posts)=>{return <PostCard isSinglePost={false} key={posts._id} posts={posts}/>})}
 </>

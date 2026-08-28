@@ -134,7 +134,7 @@ console.log(data);
           <Dropdown.Item id="delete-file" textValue="Delete file" variant="danger">
             <div className="flex items-center gap-2 w-full">
               <TrashBin className="size-4 shrink-0 text-danger" />
-              <Label className="cursor-pointer text-danger">Delete file</Label>
+              <Label className="cursor-pointer text-danger">Delete Post</Label>
               
             </div>
           </Dropdown.Item>

@@ -5,6 +5,8 @@ import CreatePostCard from '../CreatePostCard/CreatePostCard';
 import { useQuery } from '@tanstack/react-query';
 import axios from 'axios';
 import PostCard from '../../PostCard/PostCard';
+import {Helmet} from "react-helmet";
+
 
 export default function Profile() {
   const [isConnected, setIsConnected] = useState(false);
@@ -32,6 +34,9 @@ console.log(data);
   ];
 
   return <>
+  <Helmet>
+                <title>Profile</title>
+            </Helmet>
     <div className="mx-auto w-97 md:w-200 mt-20 bg-white rounded-3xl shadow-xl shadow-slate-100 border border-slate-100 overflow-hidden hover:shadow-2xl hover:shadow-sky-500/10 transition-all duration-300">
       
       {/* Cover Image with Glassmorphic Accent */}
